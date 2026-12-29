@@ -1,0 +1,795 @@
+{
+  "datasets": [
+    {
+      "name": "1a66d943",
+      "displayName": "sp_500_stocks",
+      "config": {
+        "version": "1.1",
+        "source": "stock_analysis.default.sp_500_stocks",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "4d6b80ba",
+      "displayName": "Distinct Company Count in S P Five Hundred Stocks",
+      "queryLines": [
+        "SELECT COUNT(DISTINCT symbol) AS total_companies\r\n",
+        "FROM stock_analysis.default.sp_500_stocks;"
+      ]
+    },
+    {
+      "name": "790de01e",
+      "displayName": "Summary of Total Records Count",
+      "queryLines": [
+        "SELECT\r\n",
+        "    COUNT(*) AS total_records\r\n",
+        "FROM  stock_analysis.default.sp_500_stocks;"
+      ]
+    },
+    {
+      "name": "e322f5d4",
+      "displayName": "Average Market Closing Prices Analysis",
+      "queryLines": [
+        "SELECT\r\n",
+        "    ROUND(AVG(close), 2) AS average_closing_price\r\n",
+        "FROM stock_analysis.default.sp_500_stocks;"
+      ]
+    },
+    {
+      "name": "e1428a32",
+      "displayName": "average daily stock opening price data",
+      "queryLines": [
+        "SELECT\r\n",
+        "    ROUND(AVG(open), 2) AS average_opening_price\r\n",
+        "FROM stock_analysis.default.sp_500_stocks;"
+      ]
+    },
+    {
+      "name": "8ad1f5ae",
+      "displayName": "Top Trading Symbols by Volume",
+      "queryLines": [
+        "SELECT\r\n",
+        "    symbol,\r\n",
+        "    SUM(volume) AS total_volume\r\n",
+        "FROM stock_analysis.default.sp_500_stocks\r\n",
+        "GROUP BY symbol\r\n",
+        "ORDER BY total_volume DESC\r\n",
+        "LIMIT 10;"
+      ]
+    },
+    {
+      "name": "98e2d0b1",
+      "displayName": "Apple Stock Monthly Closing Price Averages",
+      "queryLines": [
+        "SELECT\r\n",
+        "    DATE_TRUNC('MONTH', date) AS trading_month,\r\n",
+        "    ROUND(AVG(close), 2) AS average_close\r\n",
+        "FROM stock_analysis.default.sp_500_stocks\r\n",
+        "WHERE symbol = 'AAPL'\r\n",
+        "GROUP BY DATE_TRUNC('MONTH', date)\r\n",
+        "ORDER BY trading_month;"
+      ]
+    },
+    {
+      "name": "8944b4bc",
+      "displayName": "Top Ten Stocks By Average Closing Price",
+      "queryLines": [
+        "SELECT\r\n",
+        "    symbol,\r\n",
+        "    ROUND(AVG(close), 2) AS average_closing_price\r\n",
+        "FROM stock_analysis.default.sp_500_stocks\r\n",
+        "GROUP BY symbol\r\n",
+        "ORDER BY average_closing_price DESC\r\n",
+        "LIMIT 10;"
+      ]
+    },
+    {
+      "name": "ca0166a5",
+      "displayName": "Top Ten Most Volatile S&P 500 Stocks Analysis",
+      "queryLines": [
+        "SELECT\r\n",
+        "    symbol,\r\n",
+        "    ROUND(STDDEV(close), 2) AS price_volatility\r\n",
+        "FROM stock_analysis.default.sp_500_stocks\r\n",
+        "GROUP BY symbol\r\n",
+        "ORDER BY price_volatility DESC\r\n",
+        "LIMIT 10;"
+      ]
+    },
+    {
+      "name": "e72b90e9",
+      "displayName": "Annual Stock Volume Summary for SP Five Hundred",
+      "queryLines": [
+        "SELECT\r\n",
+        "    YEAR(date) AS trading_year,\r\n",
+        "    SUM(volume) AS total_volume\r\n",
+        "FROM stock_analysis.default.sp_500_stocks\r\n",
+        "GROUP BY YEAR(date)\r\n",
+        "ORDER BY trading_year;"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "9e819b7a",
+      "displayName": "sp_500",
+      "layout": [
+        {
+          "widget": {
+            "name": "total-companies",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "4d6b80ba",
+                  "fields": [
+                    {
+                      "name": "sum(total_companies)",
+                      "expression": "SUM(`total_companies`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-size: 36px;line-height: 1.5;\">Total Companies</span> </span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(total_companies)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "total-trading-records",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "790de01e",
+                  "fields": [
+                    {
+                      "name": "sum(total_records)",
+                      "expression": "SUM(`total_records`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\"><span style=\"font-size: 24px;\">Total Trading Records</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(total_records)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "average-closing-price",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e322f5d4",
+                  "fields": [
+                    {
+                      "name": "sum(average_closing_price)",
+                      "expression": "SUM(`average_closing_price`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block;\"><span style=\"font-size: 24px;\">Average Closing Price ($)</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(average_closing_price)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 6,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "avg-opening-price",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e1428a32",
+                  "fields": [
+                    {
+                      "name": "sum(average_opening_price)",
+                      "expression": "SUM(`average_opening_price`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\"><span style=\"font-size: 24px;\">Average Opening Price ($)</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(average_opening_price)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "2d0c8ea6",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "8ad1f5ae",
+                  "fields": [
+                    {
+                      "name": "symbol",
+                      "expression": "`symbol`"
+                    },
+                    {
+                      "name": "sum(total_volume)",
+                      "expression": "SUM(`total_volume`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "fields": [],
+                  "value": "Top Trading Symbols by Volume"
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "symbol",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(total_volume)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "max"
+                    },
+                    "type": "number-plain"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "symbol",
+                  "legend": {
+                    "hide": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true,
+                  "text": {
+                    "fieldName": "sum(total_volume)",
+                    "format": {
+                      "abbreviation": "compact",
+                      "decimalPlaces": {
+                        "places": 1,
+                        "type": "max"
+                      },
+                      "type": "number-plain"
+                    }
+                  }
+                },
+                "tooltip": {
+                  "content": {
+                    "value": "**{{ field:symbol }}**\n\nTotal Volume: {{ field:sum(total_volume) }}",
+                    "fields": [
+                      {
+                        "fieldName": "symbol",
+                        "queryName": "main_query"
+                      },
+                      {
+                        "fieldName": "sum(total_volume)",
+                        "queryName": "main_query",
+                        "format": {
+                          "abbreviation": "none",
+                          "decimalPlaces": {
+                            "places": 0,
+                            "type": "max"
+                          },
+                          "hideGroupSeparator": false,
+                          "type": "number-plain"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 12,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "9cd80579",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "98e2d0b1",
+                  "fields": [
+                    {
+                      "name": "$trading_month_1349f669",
+                      "variable": "trading_month_1349f669"
+                    },
+                    {
+                      "name": "sum(average_close)",
+                      "expression": "SUM(`average_close`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "fields": [],
+                  "value": "Monthly Average Closing Price (AAPL)"
+                }
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  "#FF3621"
+                ],
+                "lineShape": "smooth",
+                "marker": {
+                  "shape": "circle"
+                }
+              },
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "$trading_month_1349f669",
+                  "axis": {
+                    "hideTitle": false,
+                    "title": "Month"
+                  },
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(average_close)",
+                  "axis": {
+                    "hideTitle": false,
+                    "title": "Average Closing Price (USD)"
+                  },
+                  "format": {
+                    "abbreviation": "none",
+                    "currencyCode": "USD",
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "exact"
+                    },
+                    "type": "number-currency"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            },
+            "variables": [
+              {
+                "name": "trading_month_1349f669",
+                "multiLevelDate": {
+                  "field": "trading_month",
+                  "levels": [
+                    {
+                      "level": "yearly"
+                    },
+                    {
+                      "level": "monthly",
+                      "default": true
+                    },
+                    {
+                      "level": "weekly"
+                    },
+                    {
+                      "level": "daily"
+                    },
+                    {
+                      "level": "hourly"
+                    },
+                    {
+                      "level": "minutely"
+                    },
+                    {
+                      "level": "secondly"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "position": {
+            "x": 0,
+            "y": 18,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "6a326dec",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "8944b4bc",
+                  "fields": [
+                    {
+                      "name": "avg(average_closing_price)",
+                      "expression": "AVG(`average_closing_price`)"
+                    },
+                    {
+                      "name": "symbol",
+                      "expression": "`symbol`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Top Stocks by Average Closing Price",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  "#3B82F6"
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "avg(average_closing_price)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "symbol",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 24,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "top10_volatile_stocks",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ca0166a5",
+                  "fields": [
+                    {
+                      "name": "symbol",
+                      "expression": "`symbol`"
+                    },
+                    {
+                      "name": "sum(price_volatility)",
+                      "expression": "SUM(`price_volatility`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Top 10 Most Volatile Stocks (Closing Price)",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  "#3B82F6"
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "symbol",
+                  "displayName": "symbol",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(price_volatility)",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "exact"
+                    },
+                    "type": "number-plain"
+                  },
+                  "displayName": "Closing Price Volatility (Std Dev)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "symbol",
+                  "legend": {
+                    "hide": true
+                  },
+                  "displayName": "symbol",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true,
+                  "text": {
+                    "fieldName": "sum(price_volatility)",
+                    "format": {
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "exact"
+                      },
+                      "type": "number-plain"
+                    }
+                  }
+                },
+                "tooltip": {
+                  "content": {
+                    "value": "**{{ field:symbol }}**\n\nClosing Price Volatility (Std Dev): {{ field:sum(price_volatility) }}",
+                    "fields": [
+                      {
+                        "fieldName": "symbol",
+                        "queryName": "main_query"
+                      },
+                      {
+                        "fieldName": "sum(price_volatility)",
+                        "queryName": "main_query",
+                        "format": {
+                          "abbreviation": "none",
+                          "decimalPlaces": {
+                            "places": 2,
+                            "type": "exact"
+                          },
+                          "type": "number-plain"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 30,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "07f9c493",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "e72b90e9",
+                  "fields": [
+                    {
+                      "name": "trading_year",
+                      "expression": "`trading_year`"
+                    },
+                    {
+                      "name": "sum(total_volume)",
+                      "expression": "SUM(`total_volume`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Annual Total Stock Volume by Trading Year"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "trading_year",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(total_volume)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 36,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "9112c47a",
+      "displayName": "Untitled page",
+      "pageType": "PAGE_TYPE_CANVAS"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
